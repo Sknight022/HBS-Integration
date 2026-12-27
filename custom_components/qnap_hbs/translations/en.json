@@ -1,0 +1,40 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to your QNAP NAS",
+        "data": {
+          "host": "NAS address",
+          "port": "Port",
+          "ssl": "Use HTTPS",
+          "verify_ssl": "Verify certificate",
+          "username": "QTS user name",
+          "password": "QTS password"
+        }
+      },
+      "reauth_confirm": {
+        "title": "QTS login failed",
+        "data": { "password": "QTS password" }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not read the HBS job list. Check the address, port and HTTPS settings.",
+      "invalid_auth": "QTS rejected the user name or password.",
+      "two_step": "This account uses 2-step verification, which is not supported."
+    },
+    "abort": {
+      "already_configured": "This NAS is already set up.",
+      "reauth_successful": "Password updated."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "status": { "name": "Status" },
+      "progress": { "name": "Progress" },
+      "last_run": { "name": "Last run" }
+    },
+    "binary_sensor": {
+      "problem": { "name": "Problem" }
+    }
+  }
+}

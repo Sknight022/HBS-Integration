@@ -1,0 +1,40 @@
+{#- Paste this whole file into Developer Tools > Template. The result on the
+    right is your dashboard YAML, with one section per HBS job. -#}
+views:
+  - title: Backups
+    path: backups
+    icon: mdi:backup-restore
+    type: sections
+    sections:
+{%- for status in integration_entities('qnap_hbs') | select('match', 'sensor\..*_status') | sort %}
+{%- set device = device_id(status) %}
+{%- set entities = device_entities(device) %}
+{%- set progress = entities | select('search', '_progress') | first %}
+{%- set last_run = entities | select('search', '_last_run') | first %}
+      - type: grid
+        cards:
+          - type: heading
+            heading: {{ (device_attr(device, 'name_by_user') or device_attr(device, 'name')) | to_json }}
+          - type: gauge
+            entity: {{ progress }}
+            name: Progress
+            min: 0
+            max: 100
+          - type: custom:mushroom-template-card
+            entity: {{ status }}
+            primary: '{% raw %}{{ states(entity) }}{% endraw %}'
+            secondary: >-
+              {% raw %}{% set t = states('{% endraw %}{{ last_run }}{% raw %}') | as_datetime %}
+              {{ 'Started ' ~ relative_time(t) ~ ' ago' if t else 'No run recorded' }}{% endraw %}
+            icon: >-
+              {% raw %}{{ {'Running': 'mdi:sync', 'Finished': 'mdi:check-circle',
+              'Finished with warnings': 'mdi:alert', 'Failed': 'mdi:close-circle',
+              'Stopped': 'mdi:stop-circle'}.get(states(entity), 'mdi:help-circle') }}{% endraw %}
+            color: >-
+              {% raw %}{{ {'Running': 'blue', 'Finished': 'green',
+              'Finished with warnings': 'amber', 'Failed': 'red'}.get(states(entity), 'grey') }}{% endraw %}
+            tap_action:
+              action: more-info
+{%- else %}
+      []
+{%- endfor %}
