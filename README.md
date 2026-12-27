@@ -32,4 +32,5 @@ Run it again after adding or removing HBS jobs. Keep the default entity IDs
 | Problem | On for Failed or Finished with warnings |
 
 Checked every 5 minutes, or every minute while a job is running.
+The account must be in the QTS administrators group (others get HTTP 403).
 Accounts with 2-step verification are not supported.

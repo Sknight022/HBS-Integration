@@ -25,6 +25,10 @@ class HbsTwoStepError(HbsAuthError):
     """The account requires 2-step verification, which is not supported."""
 
 
+class HbsPermissionError(HbsError):
+    """The account may not read the job list."""
+
+
 def parse_time(value: Any) -> datetime | None:
     """HBS sends Unix seconds for some jobs and ISO 8601 text for others."""
     if value is None or isinstance(value, bool):
@@ -105,6 +109,8 @@ class HbsClient:
                     if response.status in (401, 403) and attempt == 1:
                         self._sid = None
                         continue
+                    if response.status == 403:
+                        raise HbsPermissionError("Account is not allowed to read jobs")
                     response.raise_for_status()
                     data = await response.json(content_type=None)
             except (aiohttp.ClientError, TimeoutError, ValueError) as err:

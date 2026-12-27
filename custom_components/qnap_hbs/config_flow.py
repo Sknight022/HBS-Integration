@@ -15,7 +15,7 @@ from homeassistant.const import (
 )
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
-from .api import HbsAuthError, HbsClient, HbsError, HbsTwoStepError
+from .api import HbsAuthError, HbsClient, HbsError, HbsPermissionError, HbsTwoStepError
 from .const import DOMAIN
 
 USER_SCHEMA = vol.Schema(
@@ -49,6 +49,8 @@ class HbsConfigFlow(ConfigFlow, domain=DOMAIN):
             return "two_step"
         except HbsAuthError:
             return "invalid_auth"
+        except HbsPermissionError:
+            return "no_permission"
         except HbsError:
             return "cannot_connect"
         finally:

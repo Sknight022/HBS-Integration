@@ -20,6 +20,7 @@
     "error": {
       "cannot_connect": "Could not read the HBS job list. Check the address, port and HTTPS settings.",
       "invalid_auth": "QTS rejected the user name or password.",
+      "no_permission": "QTS accepted the login but refused the job list. The account must be in the administrators group.",
       "two_step": "This account uses 2-step verification, which is not supported."
     },
     "abort": {
