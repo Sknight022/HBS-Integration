@@ -1,11 +1,14 @@
 {
   "domain": "qnap_hbs",
   "name": "QNAP Hybrid Backup Sync",
-  "codeowners": [],
+  "codeowners": [
+    "@Sknight022"
+  ],
   "config_flow": true,
-  "documentation": "https://www.home-assistant.io/",
+  "documentation": "https://github.com/Sknight022/HBS-Integration",
   "integration_type": "hub",
   "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/Sknight022/HBS-Integration/issues",
   "requirements": [],
   "version": "0.1.0"
 }
